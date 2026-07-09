@@ -288,3 +288,487 @@
             margin-top: 25px;
             text-align: left; 
             width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .norek-area {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            background: none;
+            padding: 0;
+            margin-bottom: 5px;
+            margin-top: 5px;
+        }
+        .norek-salin { font-weight: bold; font-size: 1.6rem; letter-spacing: 1px; color: #ffffff; }
+        .btn-copy { background: none; border: none; cursor: pointer; display: flex; align-items: center; padding: 4px; border-radius: 4px; transition: transform 0.2s; }
+        .btn-copy:hover { transform: scale(1.1); }
+        .btn-copy svg { width: 24px; height: 24px; fill: #ffffff; }
+
+        .nama-lengkap { font-size: 2rem; margin: 10px 0; line-height: 1.3; }
+        .ortu-lengkap { font-size: 1rem; color: #666; line-height: 1.5; }
+
+        .music-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 999;
+            background: rgba(58, 83, 107, 0.85);
+            border: 2px solid white;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+        }
+        .music-control svg { width: 22px; height: 22px; fill: white; }
+        
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-in-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(min-width: 480px) {
+            .nama-lengkap { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="wedding-music" loop>
+        <source src="laguwedding.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="music-control" id="musicBtn" onclick="toggleMusic()" style="display: none;">
+        <svg id="music-icon" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </div>
+
+    <section class="hero-cover" id="coverScreen">
+        
+        <div class="hero-top-group">
+            <p class="font-cardo" style="letter-spacing: 4px; text-transform: uppercase; font-size: 0.85rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">wedding invitation</p>
+            <img class="logo-inisial" src="logoSF1.png" alt="Logo">
+            <h1 class="font-brightwall" style="font-size: 3.2rem; margin-top: 5px; line-height: 1.1;">
+                Nama Pria <br>
+                <span style="font-size: 2rem; display: block; margin: 2px 0;">&</span> 
+                Nama Wanita
+            </h1>
+            <p class="font-cardo" style="margin-top: 15px; font-size: 1.15rem; letter-spacing: 2px; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); font-weight: bold; color: #d4af37;">01 Januari 202X</p>
+        </div>
+        
+        <div class="cover-card">
+            <p class="font-cardo" style="font-size: 0.95rem; opacity: 0.9;">Dear:</p>
+            <h3 id="nama-tamu" class="font-cardo" style="font-size: 1.45rem; margin-top: 2px; font-weight: normal; letter-spacing: 1px;">Nama Tamu</h3>
+            <button class="btn" style="padding: 10px 25px; font-size: 0.9rem; margin-top: 15px; width: 100%; font-weight: bold;" onclick="openInvitation()">Open Invitation</button>
+        </div>
+    </section>
+
+    <div id="main-content">
+
+        <section class="section fade-in-element">
+            <img class="foto-prewed" src="ayat.jpg.jpg" alt="Foto Ayat">
+            <p class="font-cardo" style="font-style: italic; font-size: 1.1rem; padding: 0 10px; color: #34495e;">
+                "Dan di atas semuanya itu: kenakanlah kasih, sebagai pengikat yang mempersatukan dan menyempurnakan."
+                <br>
+                <span style="font-weight: bold; font-style: normal; display: block; margin-top: 15px; color: #2c3e50;">Kolose 3:14</span>
+            </p>
+        </section>
+
+        <hr>
+
+        <section class="section fade-in-element">
+            <p class="font-cardo" style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.85rem; color: #7f8c8d;">the groom</p>
+            <img class="foto-prewed" src="thegroom.png" alt="Groom">
+            <h2 class="font-brightwall nama-lengkap">
+                Nama Lengkap<br>Pria
+            </h2>
+            <p class="font-cardo ortu-lengkap">
+                Son of Mr. Nama Ayah Pria<br>& Mrs. Nama Ibu Pria
+            </p>
+        </section>
+
+        <hr>
+
+        <section class="section fade-in-element">
+            <p class="font-cardo" style="letter-spacing: 3px; text-transform: uppercase; font-size: 0.85rem; color: #7f8c8d;">the bride</p>
+            <img class="foto-prewed" src="thebride.png" alt="Bride">
+            <h2 class="font-brightwall nama-lengkap">
+                Nama Lengkap<br>Wanita
+            </h2>
+            <p class="font-cardo ortu-lengkap">
+                Daughter of Mr. Nama Ayah Wanita<br>& Mrs. Nama Ibu Wanita
+            </p>
+        </section>
+
+        <hr>
+
+        <section class="section fade-in-element" style="background-color: #eef3f7; border-radius: 12px; padding: 50px 20px;">
+            
+            <div style="margin-bottom: 30px;">
+                <h2 class="font-brightwall" style="font-size: 3rem; color: #3a536b; line-height: 1;">Our Gallery</h2>
+                <p class="font-cardo" style="font-size: 1rem; color: #7f8c8d; font-style: italic; margin-top: 5px;">Moments of love we captured together.</p>
+            </div>
+
+            <div class="kolase-container">
+                <div class="kolase-column">
+                    <div class="kolase-item"><img src="pw1.jpg.jpg" alt="Prewedding 1"></div>
+                    <div class="kolase-item"><img src="pw3.jpg.jpg" alt="Prewedding 3"></div>
+                    <div class="kolase-item"><img src="pw5.jpg.jpg" alt="Prewedding 5"></div>
+                    <div class="kolase-item"><img src="pw7.jpg.jpg" alt="Prewedding 7"></div>
+                    <div class="kolase-item"><img src="pw9.jpg.jpg" alt="Prewedding 9"></div>
+                </div>
+                <div class="kolase-column">
+                    <div class="kolase-item"><img src="pw2.jpg.jpg" alt="Prewedding 2"></div>
+                    <div class="kolase-item"><img src="pw4.jpg.jpg" alt="Prewedding 4"></div>
+                    <div class="kolase-item"><img src="pw6.jpg.jpg" alt="Prewedding 6"></div>
+                    <div class="kolase-item"><img src="pw8.jpg.jpg" alt="Prewedding 8"></div>
+                    <div class="kolase-item"><img src="pw10.jpg.jpg" alt="Prewedding 10"></div>
+                </div>
+            </div>
+
+            <div class="font-cardo" style="margin-top: 50px; color: #2c3e50;">
+                
+                <div id="event-matrimony">
+                    <h2 style="font-size: 1.9rem; margin-bottom: 8px; font-weight: normal; letter-spacing: 1px; color: #3a536b;">Holy Matrimony</h2>
+                    <p style="font-weight: bold;">Saturday, January 01st 202X</p>
+                    <p>at 11.00 - 12.00 WIB</p>
+                    <p style="font-weight: bold; margin-top: 5px; font-size: 1.1rem;">Nama Gedung / Hotel</p>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Jalan Alamat Lengkap No. XX, Kota</p>
+                </div>
+                
+                <div id="event-divider" style="margin: 35px 0; border-top: 1px dashed #3a536b; width: 25%; margin-left: auto; margin-right: auto; opacity: 0.5;"></div>
+
+                <div id="event-reception">
+                    <h2 style="font-size: 1.9rem; margin-bottom: 8px; font-weight: normal; letter-spacing: 1px; color: #3a536b;">Reception</h2>
+                    <p style="font-weight: bold;">Saturday, January 01st 202X</p>
+                    <p id="reception-time">at 12.00 - 13.30 WIB</p>
+                    <p style="font-weight: bold; margin-top: 5px; font-size: 1.1rem;">Nama Gedung / Hotel</p>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Jalan Alamat Lengkap No. XX, Kota</p>
+                </div>
+
+                <a href="#" target="_blank" class="btn">Buka Peta Lokasi</a>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="section fade-in-element" style="padding-top: 0;">
+            <div class="form-section">
+                <h2 class="form-heading" style="color: white; text-shadow: none;">RSVP</h2>
+                <p class="form-p">Kindly help us prepare our wedding event better by confirming your attendance through the following RSVP form:</p>
+                
+                <form id="rsvpForm" onsubmit="submitRSVP(event)">
+                    <div class="form-group">
+                        <label>Name <span style="color: #e74c3c;">*</span></label>
+                        <input type="text" id="rsvpName" class="form-control" placeholder="..." required>
+                    </div>
+                    
+                    <div class="form-group" id="rsvpGuestGroup">
+                        <label>Number of Guest(s) <span style="color: #e74c3c;">*</span></label>
+                        <select id="rsvpGuest" class="form-control" required>
+                            <option value="0" disabled selected>Select number of guests</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Will you be attending? <span style="color: #e74c3c;">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="attendance" value="Yes. I will attend" required>Yes. I will attend</label>
+                            <label class="radio-label"><input type="radio" name="attendance" value="No. Sorry, I can't come">No. Sorry, I can't come</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">SUBMIT</button>
+                </form>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="wedding-gift-section" class="section font-cardo fade-in-element">
+            <h2 style="font-size: 1.8rem; margin-bottom: 10px; font-weight: normal; letter-spacing: 2px; color: #3a536b;">Wedding Gift</h2>
+            <p style="font-size: 1rem; color: #555; padding: 0 15px;">
+                Your presence is the greatest gift of all. However, if you are unable to attend and would like to send us your wishes in the form of a gift, please use the bank account details below:
+            </p>
+            
+            <div class="gift-box">
+                <p style="font-size: 1.5rem; font-weight: bold; color: #ffffff; font-family: 'Playfair Display', serif; letter-spacing: 1px; margin-bottom: 2px;">NAMA BANK</p>
+                <div class="norek-area">
+                    <span id="norek-bca" class="norek-salin">1234567890</span>
+                    <button class="btn-copy" onclick="copyNorek()" title="Salin Nomor Rekening">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                        </svg>
+                    </button>
+                </div>
+                <p style="font-size: 1.1rem; color: #ffffff; opacity: 0.95; margin-top: 5px;">Nama Pemilik Rekening</p>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="section fade-in-element" style="padding-top: 0;">
+            <div class="form-section">
+                <h2 class="form-heading" style="color: white; text-shadow: none;">Wishes<br>& Prayers</h2>
+                <p class="form-p">Leave us your best wishes and sincere prayers here as we are excited to embark on this new journey together:</p>
+                
+                <form id="wishForm" onsubmit="submitWish(event)">
+                    <div class="form-group">
+                        <label>Fill your name:</label>
+                        <input type="text" id="wishName" class="form-control" placeholder="... *" required>
+                    </div>
+                    
+                    <div class="form-group" style="position: relative;">
+                        <label>Send wishes and prayers:</label>
+                        <textarea id="wishMessage" class="form-control" rows="5" placeholder="....." maxlength="1000" required></textarea>
+                        <small style="position: absolute; right: 10px; top: 38px; color: rgba(255,255,255,0.6); font-size: 0.75rem;">1000</small>
+                    </div>
+                    
+                    <button type="submit" class="btn-post" id="btnWishSubmit">Post Comment</button>
+                </form>
+
+                <div class="comments-list" id="commentsList">
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="section font-cardo fade-in-element" style="padding-bottom: 80px;">
+            <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 35px; color: #34495e; padding: 0 10px;">
+                Our happiness will be complete with your presence and blessing in this celebration of love. Thank you for your kind wishes, prayers, love, and attention given.
+            </p>
+            <img class="foto-prewed" src="seeyou.jpg.jpg" alt="See You">
+            <h3 class="font-brightwall" style="font-size: 1.5rem; letter-spacing: 1px; margin-top: 25px;">See you on our wedding day!</h3>
+            
+            <img src="SFbirulogo.png" alt="Logo" style="width: 70px; height: 70px; object-fit: contain; margin-top: 40px; display: inline-block; filter: drop-shadow(0px 3px 6px rgba(0,0,0,0.1)); opacity: 0.85;">
+        </section>
+    </div>
+
+    <script>
+        const audio = document.getElementById("wedding-music");
+        const musicBtn = document.getElementById("musicBtn");
+        const musicIcon = document.getElementById("music-icon");
+        const coverScreen = document.getElementById("coverScreen");
+        const mainContent = document.getElementById("main-content");
+
+        let isMusicPlaying = false;
+        document.addEventListener("visibilitychange", function() {
+            if (document.hidden) {
+                isMusicPlaying = !audio.paused; 
+                audio.pause();
+                musicIcon.innerHTML = '<path d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73L19.73 21 21 19.73 4.27 3zM14 7h4V3h-6v4.61l2 2z"/>';
+            } else {
+                if (isMusicPlaying) {
+                    audio.play();
+                    musicIcon.innerHTML = '<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>';
+                }
+            }
+        });
+
+        function openInvitation() {
+            coverScreen.classList.add("opened");
+            mainContent.style.display = "block";
+            
+            setTimeout(() => {
+                mainContent.classList.add("show");
+            }, 100);
+            
+            document.body.style.overflow = "auto";
+            document.body.style.overflowX = "hidden";
+            document.body.style.height = "auto";
+
+            audio.play().then(() => {
+                musicBtn.style.display = "flex";
+            }).catch(err => console.log("Audio otomatis tertahan browser"));
+
+            setTimeout(handleScrollAnimation, 300);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicIcon.innerHTML = '<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>';
+            } else {
+                audio.pause();
+                musicIcon.innerHTML = '<path d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73L19.73 21 21 19.73 4.27 3zM14 7h4V3h-6v4.61l2 2z"/>';
+            }
+        }
+
+        function getGuestInfo() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            const guestName = urlParams.get('to');
+            if (guestName) {
+                const decodedName = decodeURIComponent(guestName.replace(/\+/g, ' '));
+                document.getElementById("nama-tamu").innerText = decodedName;
+                document.getElementById("rsvpName").value = decodedName;
+                document.getElementById("wishName").value = decodedName;
+            }
+
+            const invType = urlParams.get('type');
+            window.currentInviteTypeLabel = "Holy Matrimony & Reception";
+
+            if (invType && invType.toLowerCase() === 'reception') {
+                document.getElementById("event-matrimony").style.display = "none";
+                document.getElementById("event-divider").style.display = "none";
+                document.getElementById("reception-time").innerText = "at 18.00 - 20.30 WIB";
+                window.currentInviteTypeLabel = "Reception Only (18.00)";
+            } else {
+                document.getElementById("event-matrimony").style.display = "block";
+                document.getElementById("event-divider").style.display = "block";
+                document.getElementById("reception-time").innerText = "at 12.00 - 13.30 WIB";
+            }
+
+            const pax = urlParams.get('pax') ? urlParams.get('pax').toLowerCase() : '';
+            const rsvpGuestSelect = document.getElementById("rsvpGuest");
+            const rsvpGuestGroup = document.getElementById("rsvpGuestGroup");
+
+            if (pax === '1') {
+                rsvpGuestGroup.style.display = 'block';
+                rsvpGuestSelect.innerHTML = '<option value="1" selected>1 Person</option>';
+            } else if (pax === 'family' || pax === 'keluarga') {
+                rsvpGuestGroup.style.display = 'block';
+                rsvpGuestSelect.innerHTML = '<option value="Family" selected>Family</option>';
+            } else if (pax.startsWith('family') || pax.startsWith('keluarga')) {
+                let numStr = pax.replace('family', '').replace('keluarga', '');
+                let maxPax = parseInt(numStr) || 5; 
+                if (maxPax > 5) maxPax = 5; 
+                
+                let optionsHTML = '<option value="0" disabled selected>Select number of guests</option>';
+                for(let i = 1; i <= maxPax; i++) {
+                    optionsHTML += `<option value="${i} Person${i>1?'s':''} (Family)">${i} Person${i>1?'s':''}</option>`;
+                }
+                rsvpGuestSelect.innerHTML = optionsHTML;
+                rsvpGuestGroup.style.display = 'block';
+            } else if (pax && parseInt(pax) > 0) {
+                let maxPax = parseInt(pax);
+                let optionsHTML = '<option value="0" disabled selected>Select number of guests</option>';
+                for(let i = 1; i <= maxPax; i++) {
+                    optionsHTML += `<option value="${i}">${i} Person${i>1?'s':''}</option>`;
+                }
+                rsvpGuestSelect.innerHTML = optionsHTML;
+                rsvpGuestGroup.style.display = 'block';
+            } else {
+                rsvpGuestGroup.style.display = 'block';
+                rsvpGuestSelect.innerHTML = `
+                    <option value="0" disabled selected>Select number of guests</option>
+                    <option value="1">1 Person</option>
+                    <option value="2">2 Persons</option>
+                `;
+            }
+        }
+
+        function copyNorek() {
+            const norekText = document.getElementById("norek-bca").innerText;
+            navigator.clipboard.writeText(norekText).then(() => {
+                alert("Nomor rekening berhasil disalin!");
+            });
+        }
+
+        function submitRSVP(e) {
+            e.preventDefault(); 
+            const btnSubmit = document.querySelector('.btn-submit');
+            btnSubmit.innerHTML = "MENGIRIM...";
+            btnSubmit.disabled = true;
+
+            // Ganti URL di bawah ini dengan URL Google Apps Script Anda untuk RSVP
+            const scriptURL = 'URL_GOOGLE_SCRIPT_RSVP_ANDA';
+            const formData = new FormData();
+            
+            const attendanceVal = document.querySelector('input[name="attendance"]:checked').value;
+            const finalAttendanceStatus = `${attendanceVal} - [${window.currentInviteTypeLabel}]`;
+
+            formData.append('nama', document.getElementById("rsvpName").value);
+            formData.append('jumlah', document.getElementById("rsvpGuest").value);
+            formData.append('kehadiran', finalAttendanceStatus);
+
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    alert('Terima kasih! Konfirmasi kehadiran Anda telah tersimpan.');
+                    document.getElementById("rsvpForm").reset();
+                    btnSubmit.innerHTML = "SUBMIT";
+                    btnSubmit.disabled = false;
+                    
+                    setTimeout(() => {
+                        document.getElementById("wedding-gift-section").scrollIntoView({ behavior: 'smooth' });
+                    }, 500);
+                })
+                .catch(error => {
+                    alert('Maaf, terjadi kesalahan. Silakan coba lagi.');
+                    btnSubmit.innerHTML = "SUBMIT";
+                    btnSubmit.disabled = false;
+                });
+        }
+
+        function submitWish(e) {
+            e.preventDefault();
+            const btnSubmit = document.getElementById('btnWishSubmit');
+            btnSubmit.innerHTML = "Posting...";
+            btnSubmit.disabled = true;
+
+            const name = document.getElementById("wishName").value;
+            const message = document.getElementById("wishMessage").value;
+
+            // Ganti URL di bawah ini dengan URL Google Apps Script Anda untuk Ucapan
+            const wishScriptURL = 'URL_GOOGLE_SCRIPT_WISHES_ANDA';
+            
+            const formData = new FormData();
+            formData.append('nama', name);
+            formData.append('pesan', message);
+
+            const commentHTML = `
+                <div class="comment-item fade-in-element visible">
+                    <div class="comment-name">${name}</div>
+                    <div class="comment-text">${message}</div>
+                </div>
+            `;
+            document.getElementById("commentsList").insertAdjacentHTML('afterbegin', commentHTML);
+
+            fetch(wishScriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    document.getElementById("wishForm").reset();
+                    btnSubmit.innerHTML = "Post Comment";
+                    btnSubmit.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    document.getElementById("wishForm").reset();
+                    btnSubmit.innerHTML = "Post Comment";
+                    btnSubmit.disabled = false;
+                });
+        }
+
+        const fadeElements = document.querySelectorAll('.fade-in-element');
+        function handleScrollAnimation() {
+            fadeElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                if (rect.top <= windowHeight * 0.85) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollAnimation);
+        window.onload = () => {
+            getGuestInfo(); 
+            window.scrollTo(0, 0); 
+        };
+    </script>
+
+</body>
+</html>
